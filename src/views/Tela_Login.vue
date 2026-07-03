@@ -1,7 +1,13 @@
 <script setup>
 import { useRouter } from 'vue-router';
+import usuarios, { obterTodosUsuarios } from '@/services/UsersApi.js';
+import {onMounted} from 'vue'
 
 const router = useRouter()
+
+onMounted(() => {
+    usuarios.value = obterTodosUsuarios()
+})
 
 //Função Para ir para tela de feriados
 function fazerlogin() {
@@ -43,7 +49,7 @@ function cadastroUsuario() {
                     </div>
                 </div>
                 <div class="col-lg-3 m-auto d-flex justify-content-center mt-3 mb-3">
-                    <button type="button" class="btn btn-lg btn-primary" @click="fazerlogin">Entrar</button>
+                    <button type="submit" class="btn btn-lg btn-primary" @click="fazerlogin">Entrar</button>
                 </div>
             </form>
         </div>

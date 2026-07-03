@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, reactive } from 'vue';
 import { obterTodosFeriados } from '../services/holidaysApi.js';
-
+import { STORAGE_KEYS } from '@/constants/const.js';
 
 // Array que irá guardar os feriados:
 const feriados = ref([]);
@@ -12,9 +12,6 @@ const filtros = reactive({
     descricao: '',
     tipo: 'Nacional'
 });
-// Constante para armazenar feriados no LocalStorage:
-const STORAGE_KEY = "feriados"
-
 const novoFeriado = reactive({
     descricaoFeriado: '',
     feriadoTipo: 'Nacional',
@@ -46,12 +43,12 @@ const feriadosFiltrados = computed(() => {
 
 // Função auxiliar para Salvar no LocalStorage
 function salvarFeriadosStorage() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(feriados.value))
+    localStorage.setItem(STORAGE_KEYS.FERIADOS, JSON.stringify(feriados.value))
 }
 
 // Função auxiliar para pegar os feriados já salvos e carregar no LocalStorage
 function carregarFeriadosStorage() {
-    const feriadosSalvos = localStorage.getItem(STORAGE_KEY)
+    const feriadosSalvos = localStorage.getItem(STORAGE_KEYS.FERIADOS)
     return feriadosSalvos ? JSON.parse(feriadosSalvos) : []
 }
 
@@ -128,11 +125,13 @@ function limparFiltros() {
             <div class="row">
                 <div class="col-lg-2 col-md-6 ">
                     <div class="m-auto">Date Inicial</div>
-                    <input v-model="filtros.dataInicial" class="col-sm-12 form-control-sm form-control" type="date" name="" id="">
+                    <input v-model="filtros.dataInicial" class="col-sm-12 form-control-sm form-control" type="date"
+                        name="" id="">
                 </div>
                 <div class="col-lg-2 col-md-6 ">
                     <div class="m-auto">Date Final</div>
-                    <input v-model="filtros.dataFinal" class="form-control-sm form-control col-sm-12" type="date" name="" id="">
+                    <input v-model="filtros.dataFinal" class="form-control-sm form-control col-sm-12" type="date"
+                        name="" id="">
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-12">
                     <div class="w-auto m-auto">Descrição</div>
@@ -140,7 +139,8 @@ function limparFiltros() {
                 </div>
                 <div class="col-lg-1 col-md-6 ">
                     <div>Tipo</div>
-                    <select v-model="filtros.tipo" class="form-select-sm form-control col-sm-12" aria-label="Default select example">
+                    <select v-model="filtros.tipo" class="form-select-sm form-control col-sm-12"
+                        aria-label="Default select example">
                         <option value="Nacional">Nacional</option>
                         <option value="Regional">Regional</option>
                         <option value="Estadual">Estadual</option>
