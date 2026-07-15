@@ -2,6 +2,7 @@ import { STORAGE_KEYS } from '@/constants/const'
 import {ref} from 'vue'
 const usuarios = ref([
     {
+        id   : "",
         nome : "",
         email: "",
         senha: "",

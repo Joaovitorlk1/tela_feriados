@@ -12,6 +12,7 @@ const router = useRouter()
 
 //Array para Armazenar novos Usuários Cadastrados
 const novoUsuario = reactive({
+    usuarioId: "",
     usuarioNome: "",
     usuarioEmail: "",
     usuarioSenha: "",
@@ -29,31 +30,42 @@ function validarCadastro() {
     //Nome:
     if (!novoUsuario.usuarioNome?.trim()) {
         erros.push("Nome é obrigatório!!")
+        novoUsuario.usuarioNome = ""
     }
     if (novoUsuario.usuarioNome.length < 4) {
         erros.push("Digite um Nome valido")
+        novoUsuario.usuarioNome = ""
     }
     //Email:
     const padraoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     if (!novoUsuario.usuarioEmail?.trim()) {
         erros.push("Email é obrigatório")
+        novoUsuario.usuarioEmail = ""
     } else if (!padraoEmail.test(novoUsuario.usuarioEmail)) {
         erros.push("Digite um Email válido")
+        novoUsuario.usuarioEmail = ""
     }
     //Senha
     if (!novoUsuario.usuarioSenha && novoUsuario.usuarioConfirmacaoSenha?.trim()) {
         erros.push("Senha é Obrigatória")
+        novoUsuario.usuarioSenha = ""
+        novoUsuario.usuarioConfirmacaoSenha = ""
     }
     if (novoUsuario.usuarioSenha !== novoUsuario.usuarioConfirmacaoSenha) {
         erros.push("As Senhas não coincidem")
+        novoUsuario.usuarioSenha = ""
+        novoUsuario.usuarioConfirmacaoSenha = ""
     }
     if (novoUsuario.usuarioSenha.length < 8) {
-        erros.push("Senha precisa de mais de 8 carácteres")
+        erros.push("Senha precisa de pelo menos 8 carácteres")
+        novoUsuario.usuarioSenha = ""
+        novoUsuario.usuarioConfirmacaoSenha = ""
     }
     //Data de Nascimento:
     if (!novoUsuario.usuarioDataNasc?.trim()) {
         erros.push("Data de Nascimento é obrigatória")
+        novoUsuario.usuarioDataNasc = ""
     }
     // Sexo:
     if (!novoUsuario.usuarioSexo) {
@@ -67,16 +79,23 @@ function validarCadastro() {
 }
 function adicionarUsuario() {
     const validacao = validarCadastro()
-
+    const senhaFormatada = novoUsuario.usuarioSenha.trim().toLowerCase()
     if (!validacao.valido) {
         alert(validacao.erros.join("\n"))
         return
     }
+    const Id = crypto.randomUUID().substring(0, 6)
+    const userId = Id
+
+    const [ano, mes, dia] = novoUsuario.usuarioDataNasc.split('-')
+    const dataFormatada = `${dia}/${mes}/${ano}`
+
     usuarios.value.push({
+        usuarioId: userId,
         usuarioNome: novoUsuario.usuarioNome,
-        usuarioEmail: novoUsuario.usuarioEmail,
-        usuarioSenha: novoUsuario.usuarioSenha,
-        usuarioDataNasc: novoUsuario.usuarioDataNasc,
+        usuarioEmail: novoUsuario.usuarioEmail.trim().toLowerCase(),
+        usuarioSenha: senhaFormatada,
+        usuarioDataNasc: dataFormatada,
         usuarioSexo: novoUsuario.usuarioSexo,
     })
     adicionarUsuarioStorage()
@@ -93,10 +112,10 @@ function adicionarUsuario() {
                     <div>Cadastrar Usuário </div>
                 </h1>
             </div>
-            <form class="" @submit.prevent="cadastrarUsuario">
+            <form class="" @submit.prevent="adicionarUsuario">
                 <div class="row">
                     <div class=" m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioNome" placeholder="Digite seu Nome Completo" type="text"
+                        <input v-model="novoUsuario.usuarioNome" placeholder="Digite seu Nome" type="text"
                             class="form-control form-control-sm" id="txt-name">
                     </div>
                     <div class="m-auto col-lg-5 mb-3">
@@ -133,7 +152,7 @@ function adicionarUsuario() {
                 </div>
 
                 <div class="col-lg-3 m-auto d-flex justify-content-center mb-3 mt-3">
-                    <button type="submit" class="btn btn-lg btn-primary" @click="adicionarUsuario">Cadastrar</button>
+                    <button type="submit" class="btn btn-lg btn-primary">Cadastrar</button>
                 </div>
             </form>
         </div>
