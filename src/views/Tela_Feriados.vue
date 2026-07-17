@@ -17,7 +17,13 @@ const novoFeriado = reactive({
     feriadoTipo: 'Nacional',
     feriadoData: ''
 });
-
+const mostrarTela = ref(false)
+function abrirTelaFeriados() {
+    mostrarTela.value = true
+}
+function fecharTelaFeriados(){
+    mostrarTela.value = false
+}
 // Computed para feriados filtrados
 const feriadosFiltrados = computed(() => {
     let filtrados = feriados.value;
@@ -116,10 +122,19 @@ function limparFiltros() {
 </script>
 
 <template>
-    <div class=" container-xxl card border-secondary mb-3 mt-3">
+    <nav class="navbar navbar-dark bg-dark fixed-top" style="z-index: 1040;">
+        <div class="container-fluid">
+            <i><a @click="abrirTelaFeriados" class="text-light" style="text-decoration: none;">Abrir Tela Feriados
+                    <i class="bi bi-calendar-check ms-2"></i>
+                </a>
+            </i>
+        </div>
+    </nav>
+    <div v-show="mostrarTela" class=" container-xxl card border-secondary mb-3 mt-3"
+        style="position:relative; z-index: 1200;">
         <div class="card-header bg-secondary-subtle row">
             <div class="border-success row">Cadastro de feriados</div>
-            <div class="btn-sm btn-close ms-auto"></div>
+            <div @click="fecharTelaFeriados" class="btn-sm btn-close ms-auto"></div>
         </div>
         <div class="card-body">
             <div class="row">
@@ -158,7 +173,7 @@ function limparFiltros() {
                     </button>
                 </div>
             </div>
-            <div class="table-responsive mt-3" style="max-height: 70vh; overflow-y:auto;">
+            <div class="table-responsive mt-3" style="max-height: 68vh; overflow-y:auto;">
                 <table class="table mb-0 table-striped table-sm">
                     <thead>
                         <tr>
@@ -225,7 +240,7 @@ function limparFiltros() {
         </div>
         <div class="card-footer bg-transparent border-secondary d-flex justify-content-between align-items-center">
             <div class="text-primary fw-bolder">{{ feriadosFiltrados.length }} Registros</div>
-            <button class="btn btn-sm btn-primary">Fechar <i class="bi bi-x"></i></button>
+            <button @click="fecharTelaFeriados" class="btn btn-sm btn-primary">Fechar <i class="bi bi-x"></i></button>
         </div>
     </div>
 </template>
