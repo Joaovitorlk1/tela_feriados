@@ -1,15 +1,16 @@
 <script setup>
-import { reactive, onMounted } from 'vue';
+import { reactive, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { STORAGE_KEYS } from '../constants/const.js';
 import usuarios, { obterTodosUsuarios } from '@/services/UsersApi.js';
-
+const erros = ref([])
+function fecharMsgErro(){
+    erros.value = []
+}
 onMounted(() => {
     usuarios.value = obterTodosUsuarios()
 })
-
 const router = useRouter()
-
 //Array para Armazenar novos Usuários Cadastrados
 const novoUsuario = reactive({
     usuarioId: "",
@@ -23,65 +24,64 @@ const novoUsuario = reactive({
 function adicionarUsuarioStorage() {
     localStorage.setItem(STORAGE_KEYS.USUARIOS, JSON.stringify(usuarios.value))
 }
-
 // Validações do cadastro de Usuário
 function validarCadastro() {
-    const erros = []
     //Nome:
     if (!novoUsuario.usuarioNome?.trim()) {
-        erros.push("Nome é obrigatório!!")
+        erros.value.push("Nome é obrigatório!!")
         novoUsuario.usuarioNome = ""
     }
     if (novoUsuario.usuarioNome.length < 4) {
-        erros.push("Digite um Nome valido")
+        erros.value.push("Digite um Nome valido")
         novoUsuario.usuarioNome = ""
     }
     //Email:
     const padraoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     if (!novoUsuario.usuarioEmail?.trim()) {
-        erros.push("Email é obrigatório")
+        erros.value.push("Email é obrigatório")
         novoUsuario.usuarioEmail = ""
     } else if (!padraoEmail.test(novoUsuario.usuarioEmail)) {
-        erros.push("Digite um Email válido")
+        erros.value.push("Digite um Email válido")
         novoUsuario.usuarioEmail = ""
     }
     //Senha
     if (!novoUsuario.usuarioSenha && novoUsuario.usuarioConfirmacaoSenha?.trim()) {
-        erros.push("Senha é Obrigatória")
+        erros.value.push("Senha é Obrigatória")
         novoUsuario.usuarioSenha = ""
         novoUsuario.usuarioConfirmacaoSenha = ""
     }
     if (novoUsuario.usuarioSenha !== novoUsuario.usuarioConfirmacaoSenha) {
-        erros.push("As Senhas não coincidem")
+        erros.value.push("As Senhas não coincidem")
         novoUsuario.usuarioSenha = ""
         novoUsuario.usuarioConfirmacaoSenha = ""
     }
     if (novoUsuario.usuarioSenha.length < 8) {
-        erros.push("Senha precisa de pelo menos 8 carácteres")
+        erros.value.push("Senha precisa de pelo menos 8 carácteres")
         novoUsuario.usuarioSenha = ""
         novoUsuario.usuarioConfirmacaoSenha = ""
     }
     //Data de Nascimento:
     if (!novoUsuario.usuarioDataNasc?.trim()) {
-        erros.push("Data de Nascimento é obrigatória")
+        erros.value.push("Data de Nascimento é obrigatória")
         novoUsuario.usuarioDataNasc = ""
     }
     // Sexo:
     if (!novoUsuario.usuarioSexo) {
-        erros.push("Sexo é obrigatório")
+        erros.value.push("Sexo é obrigatório")
     }
     //Returno ao terminar a função : 
     return {
-        valido: erros.length === 0,
-        erros: erros
+        valido: erros.value.length === 0,
+        erros: erros.value
     }
 }
+
 function adicionarUsuario() {
     const validacao = validarCadastro()
     const senhaFormatada = novoUsuario.usuarioSenha.trim().toLowerCase()
     if (!validacao.valido) {
-        alert(validacao.erros.join("\n"))
+
         return
     }
     const Id = crypto.randomUUID().substring(0, 6)
@@ -99,17 +99,28 @@ function adicionarUsuario() {
         usuarioSexo: novoUsuario.usuarioSexo,
     })
     adicionarUsuarioStorage()
-    router.push('/')
+    router.push({
+        path: '/',
+        query: {
+            sucesso: 'Cadastro realizado'
+        }
+    })
 }
 </script>
 
 <template>
     <link rel="stylesheet" href="/dist/css/style.css">
-    <div class="vh-100 bg-primary-subtle d-flex align-content-center align-items-center ">
+    <div class="vh-100 bg-secondary d-flex align-content-center align-items-center ">
+        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 position-relative">
+            <div @click="fecharMsgErro" class="btn btn-close position-absolute top-0 end-0 m-2"></div>
+            <ul> 
+                <li v-for="erro in erros" :key="erro">{{ erro }}</li>
+            </ul>
+        </div>
         <div class="card-cadastro row card-lg rounded-4 m-auto bg-secondary-subtle shadow-lg ">
             <div class="row m-auto">
                 <h1 class="col-auto m-auto mb-3 fst-italic fw-bolder mt-3">
-                    <div>Cadastrar Usuário </div>
+                    <div>Cadastrar Usuário</div>
                 </h1>
             </div>
             <form class="" @submit.prevent="adicionarUsuario">

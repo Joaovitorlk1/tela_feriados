@@ -1,3 +1,30 @@
+@keyframes blom{
+    0%{
+        transform: scale(0.5);
+    }
+    50%{
+        transform: scale(0.8);
+    }
+    100%{
+        transform: scale(1.2);
+    }
+}
+@keyframes arrastar {
+    from{
+        transform: translateX(-150px);
+    }
+    to{
+        transform: translateX(0px);
+    }
+}
+@keyframes fadeOut{
+    from{
+        opacity: 1;
+    }
+    to{
+        opacity: 0;
+    }
+}
 .table-responsive {
     box-shadow: 1px 1px;
 }
@@ -23,4 +50,8 @@
     transition: (0.3s);
     transform: translateY(-4px);
     box-shadow: 0 8px 25px rgba(0,0,0,.3);
+}
+.alert{
+    margin-bottom: 150px;
+    animation: arrastar 1s;
 }

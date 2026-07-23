@@ -83,10 +83,10 @@ export function obterFeriadosPorAno(ano) {
 
 // API: Procurar feriado por nome
 export function buscarFeriado(nome) {
-  const nomeMiúscula = nome.toLowerCase();
+  const nomeMinúscula = nome.toLowerCase();
   return feriados.filter(f => 
-    f.nome.toLowerCase().includes(nomeMiúscula) ||
-    f.descricao.toLowerCase().includes(nomeMiúscula)
+    f.nome.toLowerCase().includes(nomeMinúscula) ||
+    f.descricao.toLowerCase().includes(nomeMinúscula)
   );
 }
 
