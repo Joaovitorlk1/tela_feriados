@@ -1,24 +1,64 @@
-# Tela de feriados
+# 📅 Sistema de Gerenciamento de Feriados
 
-## Project setup
-```
-npm install
-```
+Aplicação web desenvolvida para gerenciar feriados de forma simples e intuitiva. O sistema permite cadastrar, consultar, editar e remover feriados, além de realizar pesquisas e validações para garantir a integridade das informações.
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+Este projeto foi desenvolvido com o objetivo de praticar conceitos de desenvolvimento Front-end utilizando Vue.js e JavaScript, aplicando boas práticas de organização de código e experiência do usuário.
 
-### Compiles and minifies for production
-```
-npm run build
-```
 
-### Lints and fixes files
-```
-npm run lint
-```
+## 🚀 Tecnologias Utilizadas
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+- Vue.js 3 (Composition API)
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Bootstrap 5
+- LocalStorage
+## 📷 Imagens do Projeto
+
+> Adicione aqui capturas de tela da aplicação.
+
+### Tela Principal
+
+![Tela Principal](./images/home.png)
+
+### Cadastro de Feriado
+
+![Cadastro](./images/cadastro.png)
+
+### Edição
+
+![Edição](./images/edicao.png)
+
+---
+## 💡 Aprendizados
+
+Durante o desenvolvimento deste projeto foram aplicados conceitos importantes como:
+
+- Manipulação de arrays
+- Reatividade do Vue.js
+- Organização em componentes
+- Criação de funções reutilizáveis
+- Validação de dados
+- Manipulação do LocalStorage
+- Experiência do usuário (UX)
+
+---
+
+## 🔮 Melhorias Futuras
+
+- Banco de dados
+- Controle de permissões
+- Exportação dos dados
+- Dashboard com estatísticas
+- Testes automatizados
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**João Vitor Venâncio**
+
+Estudante de Análise e Desenvolvimento de Sistemas.
+
+LinkedIn:
+www.linkedin.com/in/joão-vitor-venâncio-60121028a
