@@ -52,6 +52,12 @@
     box-shadow: 0 8px 25px rgba(0,0,0,.3);
 }
 .alert{
-    margin-bottom: 150px;
     animation: arrastar 1s;
+}
+.modal-lock{
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 10;
+    cursor:not-allowed ;
 }

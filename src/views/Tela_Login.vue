@@ -25,6 +25,7 @@ onMounted(() => {
     usuarios.value = obterTodosUsuarios()
 })
 function validarLogin() {
+    fecharMsgErros()
     if (!usuarios.value || usuarios.value.length === 0) {
         erros.value.push("Cadastre-se Antes de entrar")
     }
@@ -62,7 +63,7 @@ function cadastroUsuario() {
         <div v-show="mostrarNotificacao" class="alert alert-success position-fixed bottom-0 end-0 me-2" role="alert">
             >>>Cadastro Realizado com Sucesso!! <div @click="fecharMsgSucesso" class="btn btn-close"></div>
         </div>
-        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 position-relative" role="alert">
+        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 position-relative m-5" role="alert">
             <div @click="fecharMsgErros" class="btn btn-close top-0 end-0 ms-3 position-absolute"></div>
             <ul>
                 <li class="me-3" v-for="erro in erros" :key="erro">

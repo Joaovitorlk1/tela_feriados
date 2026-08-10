@@ -1,77 +1,91 @@
 const feriados = [
   {
-    data: "01-01-2026",
+    id: gerarIdFeriado(),
+    data: "2026-01-01",
     nome: "Ano Novo",
     descricao: "Celebração do novo ano civil",
   },
   {
-    data: "17-02-2026",
+    id: gerarIdFeriado(),
+    data: "2026-02-17",
     nome: "Carnaval",
     descricao: "Festa popular com desfiles, músicas e fantasias"
   },
   {
-    data: "04-03-2026",
+    id: gerarIdFeriado(),
+    data: "2026-03-04",
     nome: "Quarta-feira de Cinzas",
     descricao: "Início da Quaresma, 40 dias antes da Páscoa"
   },
   {
-    data: "03-04-2026",
+    id: gerarIdFeriado(),
+    data: "2026-04-03",
     nome: "Sexta-feira Santa",
     descricao: "Comemoração da crucificação de Jesus Cristo"
   },
   {
-    data: "21-04-2026",
+    id: gerarIdFeriado(),
+    data: "2026-04-21",
     nome: "Tiradentes",
     descricao: "Independência do Brasil"
   },
   {
-    data: "01-05-2026",
+    id: gerarIdFeriado(),
+    data: "2026-05-01",
     nome: "Dia do Trabalho",
     descricao: "Celebração dos trabalhadores"
   },
   {
-    data: "14-05-2026",
+    id: gerarIdFeriado(),
+    data: "2026-05-14",
     nome: "Corpus Christi",
     descricao: "Celebração da Eucaristia no calendário católico"
   },
   {
-    data: "07-09-2026",
+    id: gerarIdFeriado(),
+    data: "2026-09-07",
     nome: "Independência do Brasil",
     descricao: "Proclamação da Independência do Brasil"
   },
   {
-    data: "12-10-2026",
+    id: gerarIdFeriado(),
+    data: "2026-10-12",
     nome: "Nossa Senhora Aparecida",
     descricao: "Padroeira do Brasil"
   },
   {
-    data: "02-11-2026",
+    id: gerarIdFeriado(),
+    data: "2026-11-02",
     nome: "Finados",
     descricao: "Dia de homenagem aos falecidos"
   },
   {
-    data: "15-11-2026",
+    id: gerarIdFeriado(),
+    data: "2026-11-15",
     nome: "Proclamação da República",
     descricao: "Proclamação da República Federativa Brasileira"
   },
   {
-    data: "20-11-2026",
+    id: gerarIdFeriado(),
+    data: "2026-11-20",
     nome: "Consciência Negra",
     descricao: "Celebração da cultura afro-brasileira"
   },
   {
-    data: "25-12-2026",
+    id: gerarIdFeriado(),
+    data: "2026-12-25",
     nome: "Natal",
     descricao: "Celebração do nascimento de Jesus Cristo"
   }
 ];
-
-export function obterTodosFeriados() { 
+export function obterTodosFeriados() {
   return feriados;
 }
-
+export function gerarIdFeriado() {
+  return crypto.randomUUID().substring(0, 4)
+}
 // API: Obter feriados de um mês específico
-export function obterFeriadosPorMês(mês) { 
+export function obterFeriadosPorMês(mês) {
   const mêsStr = String(mês).padStart(2, "0");
   return feriados.filter(f => f.data.includes(`-${mêsStr}-`));
 }
@@ -80,16 +94,21 @@ export function obterFeriadosPorMês(mês) {
 export function obterFeriadosPorAno(ano) {
   return feriados.filter(f => f.data.startsWith(`${ano}-`));
 }
-
+//API: procurar feriado por id
+export function buscarFeriadoPorId(id) {
+  const idMinusculo = id.toLowerCase()
+  return feriados.filter(f =>
+    f.id.toLowerCase().includes(idMinusculo)
+  );
+}
 // API: Procurar feriado por nome
-export function buscarFeriado(nome) {
+export function buscarFeriadoPorNome(nome) {
   const nomeMinúscula = nome.toLowerCase();
-  return feriados.filter(f => 
+  return feriados.filter(f =>
     f.nome.toLowerCase().includes(nomeMinúscula) ||
     f.descricao.toLowerCase().includes(nomeMinúscula)
   );
 }
-
 // API: Verificar se uma data é feriado
 export function éFeriado(dataString) {
   return feriados.some(f => f.data === dataString);

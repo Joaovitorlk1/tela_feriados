@@ -26,6 +26,7 @@ function adicionarUsuarioStorage() {
 }
 // Validações do cadastro de Usuário
 function validarCadastro() {
+    fecharMsgErro()
     //Nome:
     if (!novoUsuario.usuarioNome?.trim()) {
         erros.value.push("Nome é obrigatório!!")
@@ -81,7 +82,6 @@ function adicionarUsuario() {
     const validacao = validarCadastro()
     const senhaFormatada = novoUsuario.usuarioSenha.trim().toLowerCase()
     if (!validacao.valido) {
-
         return
     }
     const Id = crypto.randomUUID().substring(0, 6)
@@ -111,8 +111,8 @@ function adicionarUsuario() {
 <template>
     <link rel="stylesheet" href="/dist/css/style.css">
     <div class="vh-100 bg-secondary d-flex align-content-center align-items-center ">
-        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 position-relative">
-            <div @click="fecharMsgErro" class="btn btn-close position-absolute top-0 end-0 m-2"></div>
+        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 m-4">
+            <div @click="fecharMsgErro" class="btn btn-close position-absolute top-0 end-0"></div>
             <ul> 
                 <li v-for="erro in erros" :key="erro">{{ erro }}</li>
             </ul>
