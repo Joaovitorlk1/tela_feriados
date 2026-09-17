@@ -1,122 +1,107 @@
 <script setup>
-import { reactive, onMounted, ref } from 'vue';
+import { reactive, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { STORAGE_KEYS } from '../constants/const.js';
 import usuarios, { obterTodosUsuarios } from '@/services/UsersApi.js';
-const erros = ref([])
-function fecharMsgErro(){
-    erros.value = []
-}
+import { useToast } from 'vue-toastification';
+
 onMounted(() => {
     usuarios.value = obterTodosUsuarios()
 })
 const router = useRouter()
+const toast = useToast()
 //Array para Armazenar novos Usuários Cadastrados
 const novoUsuario = reactive({
-    usuarioId: "",
-    usuarioNome: "",
-    usuarioEmail: "",
-    usuarioSenha: "",
-    usuarioConfirmacaoSenha: "",
-    usuarioDataNasc: "",
-    usuarioSexo: "",
+    id: "",
+    nome: "",
+    email: "",
+    senha: "",
+    confirmacaoSenha: "",
+    nascimento: "",
+    sexo: "",
 })
 function adicionarUsuarioStorage() {
     localStorage.setItem(STORAGE_KEYS.USUARIOS, JSON.stringify(usuarios.value))
 }
 // Validações do cadastro de Usuário
 function validarCadastro() {
-    fecharMsgErro()
+    let temErro = false
     //Nome:
-    if (!novoUsuario.usuarioNome?.trim()) {
-        erros.value.push("Nome é obrigatório!!")
-        novoUsuario.usuarioNome = ""
+    if (!novoUsuario.nome?.trim()) {
+        toast.error("Nome é obrigatório")
+        temErro = true
     }
-    if (novoUsuario.usuarioNome.length < 4) {
-        erros.value.push("Digite um Nome valido")
-        novoUsuario.usuarioNome = ""
+    if (novoUsuario.nome.length < 4) {
+        toast.error("Nome precisa ter mais de 4 carácteres")
+        temErro = true
     }
     //Email:
     const padraoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-    if (!novoUsuario.usuarioEmail?.trim()) {
-        erros.value.push("Email é obrigatório")
-        novoUsuario.usuarioEmail = ""
-    } else if (!padraoEmail.test(novoUsuario.usuarioEmail)) {
-        erros.value.push("Digite um Email válido")
-        novoUsuario.usuarioEmail = ""
+    if (!novoUsuario.email?.trim()) {
+        toast.error("Email é obrigatório")
+        temErro = true
+    } else if (!padraoEmail.test(novoUsuario.email)) {
+        toast.error("Digite um email válido")
+        temErro = true
     }
     //Senha
-    if (!novoUsuario.usuarioSenha && novoUsuario.usuarioConfirmacaoSenha?.trim()) {
-        erros.value.push("Senha é Obrigatória")
-        novoUsuario.usuarioSenha = ""
-        novoUsuario.usuarioConfirmacaoSenha = ""
+    if (!novoUsuario.senha && novoUsuario.confirmacaoSenha?.trim()) {
+        toast.error("Senha é obrigatória")
+        temErro = true
     }
-    if (novoUsuario.usuarioSenha !== novoUsuario.usuarioConfirmacaoSenha) {
-        erros.value.push("As Senhas não coincidem")
-        novoUsuario.usuarioSenha = ""
-        novoUsuario.usuarioConfirmacaoSenha = ""
+    if (novoUsuario.senha !== novoUsuario.confirmacaoSenha) {
+        toast.error("As Senhas não Coincidem")
+        temErro = true
     }
-    if (novoUsuario.usuarioSenha.length < 8) {
-        erros.value.push("Senha precisa de pelo menos 8 carácteres")
-        novoUsuario.usuarioSenha = ""
-        novoUsuario.usuarioConfirmacaoSenha = ""
+    if (novoUsuario.senha.length < 8) {
+        toast.error("A Senha precisa de pelo menos 8 carácteres")
+        temErro = true
     }
     //Data de Nascimento:
-    if (!novoUsuario.usuarioDataNasc?.trim()) {
-        erros.value.push("Data de Nascimento é obrigatória")
-        novoUsuario.usuarioDataNasc = ""
+    if (!novoUsuario.nascimento?.trim()) {
+        toast.error("Data de Nascimento é obrigatória")
+        temErro = true
     }
     // Sexo:
-    if (!novoUsuario.usuarioSexo) {
-        erros.value.push("Sexo é obrigatório")
+    if (!novoUsuario.sexo) {
+        toast.error("Sexo é obrigatório")
+        temErro = true
     }
     //Returno ao terminar a função : 
-    return {
-        valido: erros.value.length === 0,
-        erros: erros.value
-    }
+    return !temErro
 }
 
 function adicionarUsuario() {
-    const validacao = validarCadastro()
-    const senhaFormatada = novoUsuario.usuarioSenha.trim().toLowerCase()
-    if (!validacao.valido) {
-        return
-    }
+    if (!validarCadastro()) return
     const Id = crypto.randomUUID().substring(0, 6)
     const userId = Id
 
-    const [ano, mes, dia] = novoUsuario.usuarioDataNasc.split('-')
+    const [ano, mes, dia] = novoUsuario.nascimento.split('-')
     const dataFormatada = `${dia}/${mes}/${ano}`
-
+    // Verificar se Email existe:
+    const emailExiste = usuarios.value.find(u => u.email === novoUsuario.email.toLowerCase())
+    if (emailExiste) {
+        toast.error("Este Email já está cadastrado!")
+        return
+    }
     usuarios.value.push({
-        usuarioId: userId,
-        usuarioNome: novoUsuario.usuarioNome,
-        usuarioEmail: novoUsuario.usuarioEmail.trim().toLowerCase(),
-        usuarioSenha: senhaFormatada,
-        usuarioDataNasc: dataFormatada,
-        usuarioSexo: novoUsuario.usuarioSexo,
+        id: userId,
+        nome: novoUsuario.nome,
+        email: novoUsuario.email.trim().toLowerCase(),
+        senha: novoUsuario.senha,
+        nascimento: dataFormatada,
+        sexo: novoUsuario.sexo,
     })
     adicionarUsuarioStorage()
-    router.push({
-        path: '/',
-        query: {
-            sucesso: 'Cadastro realizado'
-        }
-    })
+    toast.success("Cadastro Realizado com Sucesso!")
+    router.push("/")
 }
 </script>
 
 <template>
     <link rel="stylesheet" href="/dist/css/style.css">
     <div class="vh-100 bg-secondary d-flex align-content-center align-items-center ">
-        <div v-if="erros.length" class="alert alert-danger position-fixed end-0 bottom-0 m-4">
-            <div @click="fecharMsgErro" class="btn btn-close position-absolute top-0 end-0"></div>
-            <ul> 
-                <li v-for="erro in erros" :key="erro">{{ erro }}</li>
-            </ul>
-        </div>
         <div class="card-cadastro row card-lg rounded-4 m-auto bg-secondary-subtle shadow-lg ">
             <div class="row m-auto">
                 <h1 class="col-auto m-auto mb-3 fst-italic fw-bolder mt-3">
@@ -126,22 +111,22 @@ function adicionarUsuario() {
             <form class="" @submit.prevent="adicionarUsuario">
                 <div class="row">
                     <div class=" m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioNome" placeholder="Digite seu Nome" type="text"
+                        <input v-model="novoUsuario.nome" placeholder="Digite seu Nome" type="text"
                             class="form-control form-control-sm" id="txt-name">
                     </div>
                     <div class="m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioEmail" placeholder="Digite seu Email" type="email"
+                        <input v-model="novoUsuario.email" placeholder="Digite seu Email" type="email"
                             class="form-control form-control-sm" id="txt-email">
                     </div>
                 </div>
 
                 <div class="row">
                     <div class=" m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioSenha" placeholder="Digite sua Senha" type="password"
+                        <input v-model="novoUsuario.senha" placeholder="Digite sua Senha" type="password"
                             class="form-control form-control-sm" id="txt-senha">
                     </div>
                     <div class="m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioConfirmacaoSenha" placeholder="Confirme sua Senha"
+                        <input v-model="novoUsuario.confirmacaoSenha" placeholder="Confirme sua Senha"
                             type="password" class="form-control form-control-sm" id="txt-senha">
                     </div>
                 </div>
@@ -149,12 +134,12 @@ function adicionarUsuario() {
                 <div class="row">
 
                     <div class=" m-auto col-lg-5 mb-3">
-                        <input v-model="novoUsuario.usuarioDataNasc" type="date" class="form-control form-control-sm"
+                        <input v-model="novoUsuario.nascimento" type="date" class="form-control form-control-sm"
                             id="input-date">
                     </div>
 
                     <div class="m-auto col-lg-5 mb-3">
-                        <select class="form-control form-select form-select-sm" v-model="novoUsuario.usuarioSexo"
+                        <select class="form-control form-select form-select-sm" v-model="novoUsuario.sexo"
                             placeholder="sexo">
                             <option selected value="masc"> Sexo / Masculino </option>
                             <option value="fem">Sexo / Feminino</option>
@@ -163,7 +148,7 @@ function adicionarUsuario() {
                 </div>
 
                 <div class="col-lg-3 m-auto d-flex justify-content-center mb-3 mt-3">
-                    <button type="submit" class="btn btn-lg btn-primary">Cadastrar</button>
+                    <button class="btn btn-lg btn-primary">Cadastrar</button>
                 </div>
             </form>
         </div>
