@@ -28,21 +28,21 @@ function limparFiltros(){
     <div class="row">
         <div class="col-lg-2 col-md-6 ">
             <div class="m-auto">Date Inicial</div>
-            <input v-model="filtros.dataInicial" class="col-sm-12 form-control-sm form-control" type="date" name=""
-                id="">
+            <input v-model="filtros.dataInicial" class="col-sm-12 form-control-sm form-control" type="date" name="dataInicial"
+                id="dataInicial">
         </div>
         <div class="col-lg-2 col-md-6 ">
             <div class="m-auto">Date Final</div>
-            <input v-model="filtros.dataFinal" class="form-control-sm form-control col-sm-12" type="date" name="" id="">
+            <input v-model="filtros.dataFinal" class="form-control-sm form-control col-sm-12" type="date" name="dataFinal" id="dataFinal">
         </div>
         <div class="col-lg-4 col-md-6 col-sm-12">
             <div class="w-auto m-auto">Descrição</div>
-            <input v-model="filtros.descricao" class=" form-control form-control-sm" type="text" name="" id="">
+            <input v-model="filtros.descricao" class=" form-control form-control-sm" type="text" name="descricao" id="descricao">
         </div>
         <div class="col-lg-1 col-md-6 ">
             <div>Tipo</div>
-            <select v-model="filtros.tipo" class="form-select-sm form-control col-sm-12"
-                aria-label="Default select example">
+            <select v-model="filtros.tipo" class="form-select-sm form-control col-sm-12" 
+                aria-label="Default select example" id="select" name="select">
                 <option value="Nacional">Nacional</option>
                 <option value="Regional">Regional</option>
                 <option value="Estadual">Estadual</option>

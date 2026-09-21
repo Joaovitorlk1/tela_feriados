@@ -2,7 +2,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 
 import Tela_Login from '../views/Tela_Login.vue'
 import Tela_Feriados from '../views/Tela_Feriados.vue'
-import CadastrarUsuario from '../views/Cadastro_Feriado.vue'
+import CadastrarUsuario from '../views/Cadastro_Usuario.vue'
 
 const routes = [
   { path: '/', component: Tela_Login },

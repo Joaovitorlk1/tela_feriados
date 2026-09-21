@@ -15,5 +15,5 @@ const usuarios = ref([
 export function obterTodosUsuarios(){
     const dados = localStorage.getItem(STORAGE_KEYS.USUARIOS)
     return dados ? JSON.parse(dados) : []
-}
+} 
 export default usuarios 

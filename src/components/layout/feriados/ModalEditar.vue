@@ -1,7 +1,9 @@
 <script setup>
+import { useToast } from 'vue-toastification';
 import { reactive , watch } from 'vue';
 // - aberto: O Pai vai mandar true/false para dizer se a janela deve aparecer.
 // - feriado: O Pai vai mandar o objeto inteiro do feriado para conseguirmos ler o nome dele.
+const toast = useToast()
 const props = defineProps({
     aberto: Boolean,
     feriado: Object,
@@ -25,21 +27,12 @@ watch(() => props.feriado, (novoFeriado) =>{
 }, {immediate : true}) //immediate faz o watch rodar logo que a tela abre
 
 function submeterEdicao(){    
-    /*if (!feriadoSelecionado.value) return
-    if (index !== -1) {
-        feriados.value[index] = {
-            ...feriados.value[index],
-            descricaoFeriado: formEdicao.descricaoFeriado,
-            feriadoTipo: formEdicao.feriadoTipo,
-            feriadoData: formEdicao.feriadoData
-        }
-        feriados.value
-    }*/ 
     emit('salvar', {...formEdicao})
+    toast.success('Feriado Editado')
 }
 </script>
 <template>
-    <form @click="submeterEdicao">
+    <form @submit.prevent>
         <div v-if="aberto" class="modal fade show modal-lg" style="display: block;">
             <div class="modal-dialog">
                 <div class="modal-content" style="background-color: midnightblue; opacity: 90%;">
@@ -69,7 +62,7 @@ function submeterEdicao(){
                     </div>
                     <div class="modal-footer">
                         <div class="d-flex justify-content-between w-100">
-                            <button  @click="$emit('salvar')"
+                            <button  @click="submeterEdicao"
                                 :disabled="!formEdicao.descricaoFeriado?.trim() || !formEdicao.feriadoData"
                                 type="button" class="btn btn-primary ">Salvar</button>
                             <button @click="$emit('fechar')" type="button"

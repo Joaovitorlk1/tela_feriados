@@ -1,16 +1,16 @@
 <script setup>
-import {ref , computed} from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
     feriados: Array
 })
-defineEmits(['editar' , 'excluir'])
+defineEmits(['editar', 'excluir'])
 let ordenCres = ref(true)
 // Função para trocar ordenação de listagem :
 function trocarOrdenacao() {
     ordenCres.value = !ordenCres.value
 }
-const listaExibida = computed(() =>{
+const listaExibida = computed(() => {
     // Se não ouver dados exibir lista vazia
     if (!props.feriados) return []
     // Mudar ordem dos dados
@@ -28,7 +28,7 @@ function formatarDataParaExibir(data) {
 }
 </script>
 <template>
-    <div class="table-responsive mt-3" style="max-height: 68vh; overflow-y:auto;">
+    <div class="table-responsive mt-3" style="max-height: 68vh; overflow-y:auto; z-index: 1000;">
         <table class="table mb-0 table-striped table-sm">
             <thead>
                 <tr>
@@ -47,11 +47,11 @@ function formatarDataParaExibir(data) {
             <tbody>
                 <tr v-for="feriado in listaExibida" :key="feriado.feriadoId">
                     <td>{{ feriado.feriadoId }}</td>
-                    <td>{{feriado.descricaoFeriado}}</td>
+                    <td>{{ feriado.descricaoFeriado }}</td>
                     <td>{{ feriado.feriadoTipo }}</td>
                     <td>{{ formatarDataParaExibir(feriado.feriadoData) }}</td>
                     <td class="col-lg-1">
-                        <button @click="$emit('editar' , feriado)" class="btn btn-sm btn-outline-primary me-1">
+                        <button @click="$emit('editar', feriado)" class="btn btn-sm btn-outline-primary me-1">
                             <i class="bi bi-pencil"></i>
                         </button>
                         <button @click="$emit('excluir', feriado)" class="btn btn-sm btn-outline-danger">

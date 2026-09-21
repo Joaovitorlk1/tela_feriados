@@ -1,0 +1,202 @@
+[
+  {
+    "descricao": "Ano Novo",
+    "tipo": "nacional",
+    "data": "2027-01-01"
+  },
+  {
+    "descricao": "Aniversário de São Paulo",
+    "tipo": "regional",
+    "data": "2027-01-25"
+  },
+  {
+    "descricao": "Carnaval",
+    "tipo": "nacional",
+    "data": "2027-02-09"
+  },
+  {
+    "descricao": "Aniversário do Rio de Janeiro",
+    "tipo": "regional",
+    "data": "2027-03-01"
+  },
+  {
+    "descricao": "Paixão de Cristo (Sexta-feira Santa)",
+    "tipo": "nacional",
+    "data": "2027-03-26"
+  },
+  {
+    "descricao": "Páscoa",
+    "tipo": "nacional",
+    "data": "2027-03-28"
+  },
+  {
+    "descricao": "Tiradentes",
+    "tipo": "nacional",
+    "data": "2027-04-21"
+  },
+  {
+    "descricao": "Dia de São Jorge (RJ)",
+    "tipo": "estadual",
+    "data": "2027-04-23"
+  },
+  {
+    "descricao": "Dia do Trabalho",
+    "tipo": "nacional",
+    "data": "2027-05-01"
+  },
+  {
+    "descricao": "Corpus Christi",
+    "tipo": "nacional",
+    "data": "2027-05-27"
+  },
+  {
+    "descricao": "São João (Nordeste)",
+    "tipo": "regional",
+    "data": "2027-06-24"
+  },
+  {
+    "descricao": "Independência da Bahia (BA)",
+    "tipo": "estadual",
+    "data": "2027-07-02"
+  },
+  {
+    "descricao": "Revolução Constitucionalista (SP)",
+    "tipo": "estadual",
+    "data": "2027-07-09"
+  },
+  {
+    "descricao": "Independência do Brasil",
+    "tipo": "nacional",
+    "data": "2027-09-07"
+  },
+  {
+    "descricao": "Revolução Farroupilha (RS)",
+    "tipo": "estadual",
+    "data": "2027-09-20"
+  },
+  {
+    "descricao": "Nossa Senhora Aparecida",
+    "tipo": "nacional",
+    "data": "2027-10-12"
+  },
+  {
+    "descricao": "Finados",
+    "tipo": "nacional",
+    "data": "2027-11-02"
+  },
+  {
+    "descricao": "Proclamação da República",
+    "tipo": "nacional",
+    "data": "2027-11-15"
+  },
+  {
+    "descricao": "Dia Nacional de Zumbi e da Consciência Negra",
+    "tipo": "nacional",
+    "data": "2027-11-20"
+  },
+  {
+    "descricao": "Natal",
+    "tipo": "nacional",
+    "data": "2027-12-25"
+  },
+  {
+    "descricao": "Confraternização Universal",
+    "tipo": "nacional",
+    "data": "2028-01-01"
+  },
+  {
+    "descricao": "Aniversário de São Paulo",
+    "tipo": "regional",
+    "data": "2028-01-25"
+  },
+  {
+    "descricao": "Carnaval",
+    "tipo": "nacional",
+    "data": "2028-02-29"
+  },
+  {
+    "descricao": "Aniversário do Rio de Janeiro",
+    "tipo": "regional",
+    "data": "2028-03-01"
+  },
+  {
+    "descricao": "Paixão de Cristo (Sexta-feira Santa)",
+    "tipo": "nacional",
+    "data": "2028-04-14"
+  },
+  {
+    "descricao": "Páscoa",
+    "tipo": "nacional",
+    "data": "2028-04-16"
+  },
+  {
+    "descricao": "Tiradentes",
+    "tipo": "nacional",
+    "data": "2028-04-21"
+  },
+  {
+    "descricao": "Dia de São Jorge (RJ)",
+    "tipo": "estadual",
+    "data": "2028-04-23"
+  },
+  {
+    "descricao": "Dia do Trabalho",
+    "tipo": "nacional",
+    "data": "2028-05-01"
+  },
+  {
+    "descricao": "Corpus Christi",
+    "tipo": "nacional",
+    "data": "2028-06-15"
+  },
+  {
+    "descricao": "São João (Nordeste)",
+    "tipo": "regional",
+    "data": "2028-06-24"
+  },
+  {
+    "descricao": "Independência da Bahia (BA)",
+    "tipo": "estadual",
+    "data": "2028-07-02"
+  },
+  {
+    "descricao": "Revolução Constitucionalista (SP)",
+    "tipo": "estadual",
+    "data": "2028-07-09"
+  },
+  {
+    "descricao": "Independência do Brasil",
+    "tipo": "nacional",
+    "data": "2028-09-07"
+  },
+  {
+    "descricao": "Revolução Farroupilha (RS)",
+    "tipo": "estadual",
+    "data": "2028-09-20"
+  },
+  {
+    "descricao": "Nossa Senhora Aparecida",
+    "tipo": "nacional",
+    "data": "2028-10-12"
+  },
+  {
+    "descricao": "Finados",
+    "tipo": "nacional",
+    "data": "2028-11-02"
+  },
+  {
+    "descricao": "Proclamação da República",
+    "tipo": "nacional",
+    "data": "2028-11-15"
+  },
+  {
+    "descricao": "Dia Nacional de Zumbi e da Consciência Negra",
+    "tipo": "nacional",
+    "data": "2028-11-20"
+  },
+  {
+    "descricao": "Natal",
+    "tipo": "nacional",
+    "data": "2028-12-25"
+  }
+]

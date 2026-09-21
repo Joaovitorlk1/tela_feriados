@@ -2,12 +2,12 @@
 import { ref, onMounted, computed } from 'vue';
 import { STORAGE_KEYS } from '@/constants/const.js';
 import { useToast } from 'vue-toastification';
-import NavBarPrincipal from '@/components/layout/NavBarPrincipal.vue';
-import FiltrosFeriados from '@/components/layout/FiltrosFeriados.vue';
-import ModalAdicionar from '@/components/layout/ModalAdicionar.vue';
-import ModalEditar from '@/components/layout/ModalEditar.vue';
-import ModalExcluir from '@/components/layout/ModalExcluir.vue';
-import TabelaFeriados from '@/components/layout/TabelaFeriados.vue';
+import NavBarPrincipal from '@/components/layout/feriados/NavBarPrincipal.vue';
+import FiltrosFeriados from '@/components/layout/feriados/FiltrosFeriados.vue';
+import ModalAdicionar from '@/components/layout/feriados/ModalAdicionar.vue';
+import ModalEditar from '@/components/layout/feriados/ModalEditar.vue';
+import ModalExcluir from '@/components/layout/feriados/ModalExcluir.vue';
+import TabelaFeriados from '@/components/layout/feriados/TabelaFeriados.vue';
 
 const toast = useToast()
 // Array que irá guardar os feriados:
@@ -20,7 +20,7 @@ const dialogExcluir = ref(false)
 const telaAddFeriado = ref(false)
 // Computed para carregar os filtros: 
 const feriadosFiltrados = computed(() => {
-    let filtrados = feriados.value
+    let filtrados = feriados.value 
 
     if (filtrosAtuais.value.dataInicial) {
         filtrados = filtrados.filter(f => f.feriadoData >= filtrosAtuais.value.dataInicial)
@@ -114,11 +114,11 @@ onMounted(() => {
         <NavBarPrincipal @abrir-feriados="mostrarTela = true" />
         <ModalExcluir :aberto="dialogExcluir" :feriado="feriadoSelecionado" @fechar="dialogExcluir = false"
             @confirmar="confirmarExclusao" />
-        <ModalAdicionar :aberto="telaAddFeriado" @fechar="telaAddFeriado = false" @adicionar="adicionarFeriado" />
+        <ModalAdicionar :aberto="telaAddFeriado" @fechar="telaAddFeriado = false" @adicionar="adicionarFeriado" :todo-os-feriados="feriados"/>
         <ModalEditar :aberto="mostrarModalEditar" :feriado="feriadoSelecionado" @fechar="mostrarModalEditar = false"
             @salvar="salvarEdicao" />
         <div v-show="mostrarTela" class=" container-xxl card border-secondary mb-3 mt-3"
-            style="position:relative; z-index: 9999;">
+            style="position:relative; z-index: 1000;">
             <div class="card-header bg-secondary-subtle row">
                 <div class="border-success row">Cadastro de feriados</div>
                 <div @click="mostrarTela = false" class="btn-sm btn-close ms-auto"></div>

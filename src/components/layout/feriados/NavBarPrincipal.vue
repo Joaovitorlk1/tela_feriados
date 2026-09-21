@@ -12,7 +12,7 @@ function consultarUsuarios() {
 }
 </script>
 <template>
-    <nav class="navbar navbar-dark bg-dark fixed-top" style="z-index: 1000;">
+    <nav class="navbar navbar-dark bg-dark fixed-top" style="z-index: 100;">
         <div class="container-fluid">
             <i><a @click="abrirTelaFeriados" class="text-light" style="text-decoration: none;">
                     <i class="bi bi-calendar-check me-2"></i>Abrir Tela Feriados
