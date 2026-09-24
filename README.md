@@ -19,15 +19,19 @@ Este projeto foi desenvolvido com o objetivo de praticar conceitos de desenvolvi
 
 ### Tela Principal
 
-![Tela Principal] <img width="1886" height="593" alt="image" src="https://github.com/user-attachments/assets/42e9da7b-df0a-4d63-af6b-5c5b808f7951" />
+<img width="1886" height="593" alt="image" src="https://github.com/user-attachments/assets/42e9da7b-df0a-4d63-af6b-5c5b808f7951" />
 
 ### Cadastro de Feriado
 
-![Cadastro](./images/cadastro.png)
+<img width="1893" height="536" alt="image" src="https://github.com/user-attachments/assets/fd8e232d-f389-4c8a-aeec-60e453ddfb2c" />
 
 ### Edição
 
-![Edição](./images/edicao.png)
+<img width="1914" height="499" alt="image" src="https://github.com/user-attachments/assets/2f6806e2-a05f-476f-ae10-e6e9cd296be4" />
+
+### Excluir Feriado
+
+<img width="1913" height="464" alt="image" src="https://github.com/user-attachments/assets/8cdeca6a-97d0-4eab-99d1-094ee9d9b4a4" />
 
 ---
 ## 💡 Aprendizados
