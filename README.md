@@ -19,7 +19,8 @@ Este projeto foi desenvolvido com o objetivo de praticar conceitos de desenvolvi
 
 ### Tela Principal
 
-![Tela Principal](./images/home.png)
+![Tela Principal](<img width="1898" height="584" alt="image" src="https://github.com/user-attachments/assets/7d3de6f3-6d28-472e-a377-051c9ce2508c" />
+)
 
 ### Cadastro de Feriado
 
