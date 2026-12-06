@@ -1,0 +1,31 @@
+.table-responsive {
+    box-shadow: 1px 1px;
+}
+
+.form-control-sm {
+    height: 20px;
+}
+
+.btn:hover {
+    background: #38ed41f9;
+    transform: scale(1.05);
+    color: black;
+}
+.form-control:hover{
+    background: #d3fbff;
+    transform: scale(1.02);
+}
+.card-login:hover{
+    transition: (0.3s);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.3);
+}
+.card-cadastro:hover{
+    transition: (0.3s);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.3);
+}
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
